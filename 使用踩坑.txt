@@ -1,0 +1,63 @@
+1. 不能使用5090 显卡太新更不上 4090又很慢 选择a800
+
+2. 使用前终端export HF_ENDPOINT='https://hf-mirror.com'
+
+3.python eval.py config=configs/trado_eval.yaml 
+tiron的问题
+# 在 home 下创建缓存目录
+解决方法
+export CUDA_VISIBLE_DEVICES=0
+mkdir -p $HOME/.cache/torch_cache/triton
+mkdir -p $HOME/.cache/triton
+mkdir -p $HOME/.cache/torch_extensions
+mkdir -p $HOME/.cache/tmp
+
+# 先确认并删除 /dev/shm/torch_cache（如果是目录）
+if [ -d /dev/shm/torch_cache ]; then
+  rm -rf /dev/shm/torch_cache
+fi
+
+# 然后创建一个符号链接，把 /dev/shm/torch_cache 指向 home 下的缓存
+ln -s $HOME/.cache/torch_cache /dev/shm/torch_cache
+
+# 确认一下
+ls -ld /dev/shm/torch_cache
+ls -l $HOME/.cache/torch_cache
+
+
+# exports（再次确认）
+export TRITON_CACHE_DIR=$HOME/.cache/triton
+export TORCH_EXTENSIONS_DIR=$HOME/.cache/torch_extensions
+export PYTORCH_EXTENSIONS_DIR=$HOME/.cache/torch_extensions
+export TMPDIR=$HOME/.cache/tmp
+export XDG_CACHE_HOME=$HOME/.cache
+
+# 清理可能在 /dev/shm 的残留（可选）
+rm -rf /dev/shm/torch_cache/triton 2>/dev/null || true
+
+# 运行（按你原始命令）
+python eval.py config=configs/trado_eval.yaml
+
+问题原因系统无法把 Triton / PyTorch 编译出来的共享库（cuda_utils.so）以可执行方式映射（mmap），常见原因是临时目录（例如 /dev/shm 或 /tmp）被以 noexec 或其它受限选项挂载
+
+4. eval跑的越来越慢
+显卡不行
+测试500个太慢了
+只测试150
+
+5. 适配rl训练
+python rl.py config=configs/rl_sdar.yaml
+首先要修改config
+具体修改方式如下：
+accelerate env
+修改configs/rl_sdar.yaml 指向生成的文件即可
+生成的文件一般在"/root/.cache/huggingface/accelerate/default_config.yaml"
+
+其次
+
+6。系统盘
+du -sh /root/.local/share/Trash && rm -rf /root/.local/share/Trash
+du -sh /root/miniconda3/pkgs/ && rm -rf /root/miniconda3/pkgs/*
+
+unset WANDB_MODE
+export WANDB_MODE=offline

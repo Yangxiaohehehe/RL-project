@@ -1,0 +1,15 @@
+train step: 1  remasking_strategy: low_confidence_dynamic  top_k: 0  acc: 0.50296875  avg length: 637.97265625
+train step: 2  remasking_strategy: low_confidence_dynamic  top_k: 0  acc: 0.44140625  avg length: 684.5859375
+train step: 3  remasking_strategy: low_confidence_dynamic  top_k: 0  acc: 0.54890625  avg length: 577.25
+train step: 4  remasking_strategy: low_confidence_dynamic  top_k: 0  acc: 0.51953125  avg length: 618.28515625
+train step: 5  remasking_strategy: low_confidence_dynamic  top_k: 0  acc: 0.5703125  avg length: 637.453125
+train step: 6  remasking_strategy: low_confidence_dynamic  top_k: 0  acc: 0.65625  avg length: 646.60546875
+train step: 7  remasking_strategy: low_confidence_dynamic  top_k: 0  acc: 0.64609375  avg length: 553.6171875
+train step: 8  remasking_strategy: low_confidence_dynamic  top_k: 0  acc: 0.5546875  avg length: 636.88671875
+train step: 9  remasking_strategy: low_confidence_dynamic  top_k: 0  acc: 0.6796875  avg length: 605.02734375
+train step: 10  remasking_strategy: low_confidence_dynamic  top_k: 0  acc: 0.62890625  avg length: 574.6875
+train step: 11  remasking_strategy: low_confidence_dynamic  top_k: 0  acc: 0.6341375  avg length: 624.254212
+train step: 12  remasking_strategy: low_confidence_dynamic  top_k: 0  acc: 0.63890625  avg length: 653.91232
+train step: 13  remasking_strategy: low_confidence_dynamic  top_k: 0  acc: 0.6642949  avg length: 643.223418
+train step: 14  remasking_strategy: low_confidence_dynamic  top_k: 0  acc: 0.6142822  avg length: 590.376601
+train step: 15  remasking_strategy: low_confidence_dynamic  top_k: 0  acc: 0.69821367  avg length: 673.826543
